@@ -3,6 +3,7 @@
 import { Fragment, useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Icon from "./Icon";
 import Echo, { type EchoMood } from "./Echo";
+import AnswerText from "./AnswerText";
 
 type Message = { role: "user" | "assistant"; text: string; sources?: string[]; isError?: boolean };
 
@@ -480,7 +481,7 @@ export default function ChatWidget() {
                 key={i}
                 className="animate-message-in self-start max-w-[92%] md:max-w-[95%] p-3.5 md:p-4 rounded-2xl rounded-tl-sm md:rounded-tl-2xl bg-surface-container md:bg-surface-container-low text-on-surface flex flex-col gap-2 md:gap-3 shadow-sm md:shadow-none"
               >
-                <p className="font-body-sm text-body-sm leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere]">{m.text}</p>
+                <AnswerText text={m.text} />
                 {m.sources && m.sources.length > 0 && (
                   <div className="flex flex-wrap items-center gap-1.5 pt-1 md:pt-2 md:border-t md:border-surface-container-highest">
                     <span className="font-label-sm text-label-sm text-secondary uppercase font-mono">Sources:</span>
