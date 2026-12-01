@@ -286,10 +286,9 @@ a.fs-ch:hover { background: rgba(243, 240, 235, 0.14); }
 /* ---------------------------------------------------------- phones ---------------------------------------------------------- */
 /* Same breakpoint as the phone layout (below 768px). Keep this block last so it wins over the sizes above. */
 @media (max-width: 767px) {
-  /* orbit: stand the portrait on top of the tab bar, and circle the cards at chest height so the face stays clear */
-  .fs-orbit-scene { bottom: calc(64px + env(safe-area-inset-bottom)); }
-  .fs-orbit-disc { bottom: calc(var(--ph) * -0.36 + 64px + env(safe-area-inset-bottom)); }
-  .fs-orbit-stage { --ph: min(54svh, 470px); }
+  /* orbit: the stage ends where the tab bar starts, so the portrait and the orange disc are cut on the same line, as on desktop.
+     dvh follows Safari's toolbar as it hides and shows. The cards circle at chest height so the face stays clear. */
+  .fs-orbit-stage { --ph: min(54svh, 470px); height: calc(100vh - 64px); height: calc(100dvh - 64px - env(safe-area-inset-bottom)); }
   .fs-orbit-card, .fs-orbit-ring { top: 56%; }
 
   /* smaller type: headings */
