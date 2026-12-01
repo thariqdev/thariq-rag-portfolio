@@ -1,9 +1,17 @@
 // Shows an assistant answer with clickable links. A line written "Name: link" becomes a tappable card.
-// The text stays plain React text (no HTML is injected), and only web links are turned into anchors.
+// The text stays plain React text (no HTML is injected). Only web links and email addresses become anchors.
 
-// A web link. The corpus also writes GitHub links without "https://".
-const LINK = /((?:https?:\/\/|github\.com\/)[^\s<>()[\]"']+)/g;
-const LINK_LINE = /^\s*(?:[-*•]\s*)?(.{1,60}?):\s*((?:https?:\/\/|github\.com\/)[^\s<>()[\]"']+)\s*$/;
+// What counts as a link. The corpus writes some addresses without "https://".
+const END = String.raw`[^\s<>()\[\]"']`; // characters that can continue an address
+const EMAIL = String.raw`[\w.+-]+@[\w-]+(?:\.[\w-]+)+`;
+const TARGET = [
+  EMAIL,
+  String.raw`(?:https?:\/\/|(?:www\.)?(?:github|linkedin)\.com\/)${END}+`,
+  String.raw`[\w\u2010-\u2015-]+\.vercel\.app${END}*`,
+].join("|");
+const LINK = new RegExp(`(${TARGET})`, "g");
+const LINK_LINE = new RegExp(String.raw`^\s*(?:[-*•]\s*)?(.{1,60}?):\s*(${TARGET})\s*$`);
+const IS_EMAIL = new RegExp(`^${EMAIL}$`);
 
 // Splits "https://site.com/." into the link and the full stop after it.
 function trimLink(raw: string) {
@@ -11,10 +19,13 @@ function trimLink(raw: string) {
   return { link, rest: raw.slice(link.length) };
 }
 
-// Models sometimes type look-alike dashes, which would break the address.
-function toHref(link: string) {
-  const clean = link.replace(/[‐-―−]/g, "-");
-  return clean.startsWith("http") ? clean : `https://${clean}`;
+// Everything an anchor needs. Email opens the mail app, web links open in a new tab.
+function linkProps(link: string) {
+  // Models sometimes type look-alike dashes, which would break the address.
+  const clean = link.replace(/[\u2010-\u2015\u2212]/g, "-");
+  if (IS_EMAIL.test(clean)) return { href: `mailto:${clean}` };
+  const href = clean.startsWith("http") ? clean : `https://${clean}`;
+  return { href, target: "_blank", rel: "noopener noreferrer" };
 }
 
 const shortName = (link: string) => link.replace(/^https?:\/\//, "").replace(/\/$/, "");
@@ -27,7 +38,7 @@ function Inline({ text }: { text: string }) {
     const { link, rest } = trimLink(part);
     return (
       <span key={i}>
-        <a className="font-medium text-primary underline underline-offset-2" href={toHref(link)} target="_blank" rel="noopener noreferrer">
+        <a className="font-medium text-primary underline underline-offset-2" {...linkProps(link)}>
           {link}
         </a>
         {rest}
@@ -56,9 +67,7 @@ export default function AnswerText({ text }: { text: string }) {
           return (
             <a
               key={i}
-              href={toHref(link)}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...linkProps(link)}
               className="flex items-center justify-between gap-3 px-3 py-2 rounded-xl bg-surface-container-lowest border border-surface-container-highest hover:border-primary-container transition-colors"
             >
               <span className="flex flex-col min-w-0">
