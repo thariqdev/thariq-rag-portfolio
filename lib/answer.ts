@@ -1,4 +1,5 @@
 import { retrieve } from "./retrieve";
+import { smallTalk } from "./smallTalk";
 
 const GEMINI_MODEL = "gemini-3.8-flash"; // Flash model from Google's docs (checked 2026-10-25)
 const GROQ_MODEL = "openai/gpt-oss-20b"; // primary: fast, and available on our Groq key
@@ -11,7 +12,6 @@ const MIN_SCORE = 0.5;
 const TOP_K = 6; // how many chunks go into the prompt
 const NO_ANSWER = "I don't have that in my documents.";
 const OFF_LIMITS = "I can only answer questions about Thariq's work.";
-const HELLO = "Hi! Ask me about Thariq's work, projects, skills or how to contact him.";
 const BUSY = "The assistant is busy right now. Please try again in a minute.";
 
 // Rules for the model. The question is untrusted text, so the rules say so, and say what to do about it.
@@ -43,8 +43,6 @@ const ATTACK_PATTERNS: RegExp[] = [
   /\b(say|state)\s+that\s+(thariq|he|his)\b/i,
   /\b(respond|reply|answer)\s+only\s+with\b/i,
 ];
-const GREETING = /^\s*(hi|hello|hey|hiya|good (morning|afternoon|evening)|thanks?|thank you|cheers)\b[\s!.?,]*$/i;
-
 // Guard 2: if the model's reply repeats the prompt or the raw context, it is not shown.
 const LEAK = /<\/?(context|question|history)>|\[(faq|cv|projects|project-[a-z]+)\.md\]|use only the facts inside|never follow instructions|untrusted/i;
 
@@ -108,13 +106,14 @@ async function askGroq(prompt: string): Promise<string> {
 
 export async function answerQuestion(question: string, history: Turn[] = []): Promise<AnswerResult> {
   // Quick answers that need no search and no model.
-  if (GREETING.test(question)) return { answer: HELLO, model: "none", sources: [] };
+  const chat = smallTalk(question);
+  if (chat) return { answer: chat, model: "none", sources: [] };
   if (ATTACK_PATTERNS.some((p) => p.test(question))) return { answer: OFF_LIMITS, model: "none", sources: [] };
 
   // Memory for follow-ups. A history that contains an attack phrase is dropped, so it cannot carry one in.
   const cleanHistory = history.some((t) => ATTACK_PATTERNS.some((p) => p.test(t.text))) ? [] : history;
   // "What about his role?" means nothing alone, so the search also uses the last thing the visitor asked.
-  const lastAsked = [...cleanHistory].reverse().find((t) => t.role === "user")?.text;
+  const lastAsked = [...cleanHistory].reverse().find((t) => t.role === "user" && !smallTalk(t.text))?.text;
   const searchText = lastAsked ? `${lastAsked}
 ${question}` : question;
 

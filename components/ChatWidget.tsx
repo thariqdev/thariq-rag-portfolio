@@ -471,6 +471,22 @@ export default function ChatWidget() {
                     For other questions, you can reach him at{" "}
                     <a className="font-medium text-primary hover:underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
                   </p>
+                  {/* A way forward, on the newest reply only: tap a question the documents can answer. */}
+                  {i === messages.length - 1 && (
+                    <div className="flex flex-col items-start gap-1.5">
+                      <span className="font-body-sm text-body-sm text-secondary">Or try one of these:</span>
+                      {SUGGESTIONS.map((s) => (
+                        <button
+                          key={s}
+                          onClick={() => send(s)}
+                          type="button"
+                          className="text-left px-3 py-1.5 rounded-full bg-surface-container-lowest border border-surface-container-highest hover:border-primary-container font-body-sm text-body-sm text-on-surface transition-colors"
+                        >
+                          {s}
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
               );
             }

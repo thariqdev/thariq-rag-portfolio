@@ -28,6 +28,9 @@ I built it for the HireStella AI Developer assessment. It uses free tiers only.
 4. Save the text and vectors to `data/vectors.json` (44 chunks today).
 
 **Chat** (`/api/chat`):
+
+Small talk ("hi", "how are you", "who are you", "thanks") gets a fixed friendly reply from `lib/smallTalk.ts`, with no search and no model. Every other question goes through these steps:
+
 1. Embed the question.
 2. Compare it with every chunk by cosine similarity.
 3. Keep the top 6 chunks.
