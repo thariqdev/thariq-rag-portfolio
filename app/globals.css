@@ -471,11 +471,9 @@ body {
   }
 }
 
-/* Respect "reduce motion": turn off every animation and transition. */
+/* Respect "reduce motion": turn off animations and transitions.
+   Smooth scrolling stays on, so a tapped tab glides to its section (many iPhones have this setting on). */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   *,
   *::before,
   *::after {
