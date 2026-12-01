@@ -186,7 +186,8 @@ a.fs-ch:hover { background: rgba(243, 240, 235, 0.14); }
 /* Ticker under the hero */
 .fs-ticker { background: var(--color-inverse-surface); color: var(--color-inverse-on-surface); overflow: hidden; }
 .fs-ticker-track { display: flex; width: max-content; animation: fs-marquee 40s linear infinite; }
-.fs-ticker:hover .fs-ticker-track { animation-play-state: paused; }
+/* Pause on hover for mouse users only. On iPhone a tap leaves "hover" stuck, which froze the strip. */
+@media (hover: hover) { .fs-ticker:hover .fs-ticker-track { animation-play-state: paused; } }
 .fs-ticker ul { display: flex; margin: 0; padding: 0; list-style: none; flex: none; }
 .fs-ticker li { display: inline-flex; align-items: center; gap: 14px; padding: 13px 18px 13px 0; font-family: var(--fs-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap; }
 .fs-ticker li::before { content: ""; width: 18px; }
@@ -222,8 +223,13 @@ a.fs-ch:hover { background: rgba(243, 240, 235, 0.14); }
 @keyframes fs-nod { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-9deg) translateY(-4px); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .fs-letter, .fs-ticker-track, .fs-contact-big span { animation: none; }
+  .fs-letter, .fs-contact-big span { animation: none; }
   .fs-armed [data-reveal] { opacity: 1; transform: none; transition: none; }
+  /* The ticker still moves, at half speed. !important beats the "turn off everything" rule in globals.css. */
+  .fs-ticker-track { animation: fs-marquee 80s linear infinite !important; }
+}
+@media (prefers-reduced-motion: reduce) and (hover: hover) {
+  .fs-ticker:hover .fs-ticker-track { animation-play-state: paused !important; }
 }
 
 /* ---------------------------------------------------------- orbit: cards circling the portrait ---------------------------------------------------------- */
@@ -274,7 +280,39 @@ a.fs-ch:hover { background: rgba(243, 240, 235, 0.14); }
   .fs-orbit-ring { width: 60vw; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fs-orbit { height: auto; }
-  .fs-orbit-stage { position: relative; height: 100svh; }
   .fs-orbit-scene { transition: none; }
+}
+
+/* ---------------------------------------------------------- phones ---------------------------------------------------------- */
+/* Same breakpoint as the phone layout (below 768px). Keep this block last so it wins over the sizes above. */
+@media (max-width: 767px) {
+  /* orbit: stand the portrait on top of the tab bar, and circle the cards at chest height so the face stays clear */
+  .fs-orbit-scene { bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .fs-orbit-disc { bottom: calc(var(--ph) * -0.36 + 64px + env(safe-area-inset-bottom)); }
+  .fs-orbit-stage { --ph: min(54svh, 470px); }
+  .fs-orbit-card, .fs-orbit-ring { top: 56%; }
+
+  /* smaller type: headings */
+  .fs-title { font-size: 1.75rem; }
+  .fs-orbit-title { font-size: 1.9rem; }
+  .fs-objective { font-size: 1.2rem; }
+  .fs-contact-big { font-size: 2.1rem; }
+  .fs-job h3, .fs-proj h3 { font-size: 1.45rem; }
+  .fs-edu h3 { font-size: 1.3rem; }
+  .fs-proj-n { font-size: 1.75rem; }
+  .fs-tile b { font-size: 2.1rem; }
+  .fs-ba-row h3 { font-size: 1rem; }
+
+  /* smaller type: body text */
+  .fs-where { font-size: 0.95rem; }
+  .fs-bullets, .fs-proj .fs-bullets { font-size: 0.83rem; }
+  .fs-edu p, .fs-ch-v { font-size: 0.85rem; }
+  .fs-tile > span, .fs-ba-row h3 small { font-size: 0.78rem; }
+  .fs-orbit-text b { font-size: 0.72rem; }
+
+  /* smaller type: mono labels, tags and buttons */
+  .fs-no, .fs-label, .fs-sub, .fs-none, .fs-bar { font-size: 0.68rem; }
+  .fs-tag, .fs-ticker li, .fs-skill-row h3 { font-size: 0.68rem; }
+  .fs-btn, .fs-links a { font-size: 0.7rem; }
+  .fs-ch button { font-size: 0.65rem; }
 }

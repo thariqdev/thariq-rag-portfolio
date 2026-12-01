@@ -30,7 +30,7 @@ export default function Orbit() {
     if (!sec || !st) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    let progress = reduce ? 0.12 : 0; // 0 at the top of the section, 1 at the bottom
+    let progress = 0; // 0 at the top of the section, 1 at the bottom
     let frame = 0;
 
     // Puts every card on the ring. The ring is a circle seen from slightly above.
@@ -78,12 +78,10 @@ export default function Orbit() {
       st!.style.setProperty("--rx", `${(-ny * 4).toFixed(2)}deg`);
     }
 
-    paint();
-    if (!reduce) {
-      onScroll();
-      window.addEventListener("scroll", onScroll, { passive: true });
-      st.addEventListener("pointermove", onPointer);
-    }
+    // The spin follows your own scrolling, so it also runs with "reduce motion" on (common on iPhones).
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    if (!reduce) st.addEventListener("pointermove", onPointer);
     window.addEventListener("resize", schedule);
     return () => {
       window.removeEventListener("scroll", onScroll);

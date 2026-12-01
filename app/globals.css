@@ -232,6 +232,27 @@
   }
 }
 
+/* ---- Phones (below 768px): the Tailwind type scale steps down too. Section sizes are at the end of folio.css. ---- */
+@media (max-width: 47.999rem) {
+  :root {
+    --text-headline-lg-mobile: 26px;
+    --text-headline-lg-mobile--line-height: 32px;
+    --text-headline-md: 24px;
+    --text-headline-md--line-height: 32px;
+    --text-headline-sm: 19px;
+    --text-headline-sm--line-height: 26px;
+    --text-body-lg: 15px;
+    --text-body-lg--line-height: 24px;
+    --text-body-md: 13.5px;
+    --text-body-md--line-height: 21px;
+    --text-body-sm: 12px;
+    --text-body-sm--line-height: 18px;
+    --text-label-md: 11px;
+    --text-label-md--line-height: 15px;
+    --text-label-sm: 10.5px;
+  }
+}
+
 /* ---- Base styles from the design ---- */
 html {
   scroll-behavior: smooth; /* the design's scroll-smooth */
@@ -246,6 +267,13 @@ body {
   line-height: 24px;
   overscroll-behavior: none;
   -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 47.999rem) {
+  body {
+    font-size: 14px;
+    line-height: 22px;
+  }
 }
 
 ::selection {
