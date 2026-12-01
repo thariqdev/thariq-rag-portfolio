@@ -30,6 +30,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      // Smooth scrolling is for taps within a page. This tells Next.js to jump instantly when changing pages.
+      data-scroll-behavior="smooth"
       // A browser extension adds attributes to <html>; this stops the false hydration warning.
       suppressHydrationWarning
       className={`${newsreader.variable} ${jakarta.variable} ${jetbrains.variable} h-full antialiased`}

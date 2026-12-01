@@ -44,3 +44,7 @@ next-env.d.ts
 
 # design reference files (HTML, screenshots, notes). Kept on disk, not committed.
 /design
+
+# SEO case study source files (raw Search Console exports, PDF, zip). Kept on disk, never committed.
+/seo
+/CAPTURE-GSC.md
