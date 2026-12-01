@@ -25,7 +25,7 @@ I built it for the HireStella AI Developer assessment. It uses free tiers only.
 1. Read each markdown file in `/corpus`.
 2. Split it into chunks.
 3. Embed each chunk with Gemini.
-4. Save the text and vectors to `data/vectors.json` (40 chunks today).
+4. Save the text and vectors to `data/vectors.json` (44 chunks today).
 
 **Chat** (`/api/chat`):
 1. Embed the question.
@@ -41,7 +41,7 @@ I built it for the HireStella AI Developer assessment. It uses free tiers only.
 - **Chunking:** split by markdown `##` headings. Long sections are split at about 500 characters with 80 overlap. Each chunk starts with "File title — Heading".
 - **Embedding model:** Gemini `gemini-embedding-2`. It is free, and I already use one Gemini key.
 - **Answer model:** Groq `openai/gpt-oss-20b` first, because it is fast. Gemini `gemini-3.8-flash` is the fallback if Groq fails or times out. Temperature is 0.
-- **Vector store:** one JSON file, searched in memory with cosine similarity. The corpus is tiny (40 chunks), so a database would add work and no benefit.
+- **Vector store:** one JSON file, searched in memory with cosine similarity. The corpus is tiny (44 chunks), so a database would add work and no benefit.
 
 ## Grounded refusal
 
@@ -49,7 +49,7 @@ Two things work together:
 1. **A minimum similarity score.** If the best chunk scores below 0.5, the model is not called.
 2. **A strict prompt.** The model must use only the retrieved chunks. If the answer is not there, it must reply "I don't know."
 
-The score alone is not a reliable signal. A short real question ("Rudo?") scored 0.56, and an off-topic question scored 0.59. So the score is set low, and the prompt does most of the work. There are also a few extra checks: a regex for known attack phrases, a check that blocks replies leaking the prompt, and a check that blocks numbers not found in the retrieved chunks. These are layers, not a full defence.
+The score alone is not a reliable signal. In an earlier test, a short real question ("Rudo?") scored 0.56, and an off-topic question scored 0.59. So the score is set low, and the prompt does most of the work. There are also a few extra checks: a regex for known attack phrases, a check that blocks replies leaking the prompt, and a check that blocks numbers not found in the retrieved chunks. These are layers, not a full defence.
 
 ## Eval
 

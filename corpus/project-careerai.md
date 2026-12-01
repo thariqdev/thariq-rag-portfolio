@@ -5,6 +5,7 @@ Career AI is a full stack web app built by Thariq.
 It helps with job search: skills, job matching, interview prep and application tracking.
 It includes a RAG assistant.
 The code is public at github.com/thariqdev/career-ai.
+Live demo: https://career-ai-inky-ten.vercel.app
 
 ## Tech stack
 The frontend uses Next.js (App Router), TypeScript and Tailwind CSS.
