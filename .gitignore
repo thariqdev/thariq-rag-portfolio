@@ -48,3 +48,6 @@ next-env.d.ts
 # SEO case study source files (raw Search Console exports, PDF, zip). Kept on disk, never committed.
 /seo
 /CAPTURE-GSC.md
+
+# video output from /brag
+brag-output*/
