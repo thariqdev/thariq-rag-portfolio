@@ -24,12 +24,11 @@ export const metadata: Metadata = {
   title: "B Mohammed Thariq — Full Stack Software Engineer",
   description:
     "Portfolio of B Mohammed Thariq, a Full Stack Software Engineer in Dubai. Ask the assistant about his work. It only answers from his documents.",
-  // Link preview image (LinkedIn, WhatsApp, etc.). Without this, sites pick a random image from the page.
+  // Link preview settings. The preview image itself is app/opengraph-image.tsx.
   metadataBase: new URL("https://thariq-rag-portfolio.vercel.app"),
   openGraph: {
     title: "B Mohammed Thariq — Full Stack Software Engineer",
     url: "https://thariq-rag-portfolio.vercel.app",
-    images: [{ url: "/og-image.jpg", width: 420, height: 480, alt: "B Mohammed Thariq" }],
   },
 };
 
